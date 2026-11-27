@@ -1,12 +1,7 @@
 import dotenv from 'dotenv'
-console.log('Loading environment variables...');
+
 dotenv.config({path: './.env'});
-console.log('Environment variables loaded. PORT:', process.env.PORT);
-console.log('Cloudinary config:', {
-    cloud_name: process.env.CLOUDINARY_CLOUD_NAME || '[NOT SET]',
-    api_key: process.env.CLOUDINARY_API_KEY ? '[SET]' : '[NOT SET]',
-    api_secret: process.env.CLOUDINARY_API_SECRET ? '[SET]' : '[NOT SET]'
-});
+
 
 import mongoose from 'mongoose'
 import connectDB from './db/index.js'
@@ -21,6 +16,7 @@ console.log = function() {
     const args = Array.from(arguments);
     originalConsoleLog.apply(console, [`[${new Date().toISOString()}]`, ...args]);
 };
+
 
 
 
