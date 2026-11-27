@@ -135,7 +135,9 @@ const loginUser = asyncHandler( async(req,res) =>{
 
     const options = {
         httpOnly: true,
-        secure: true
+        secure: true,
+        sameSite: 'None',
+        domain: process.env.COOKIE_DOMAIN || undefined
     }
 
     return res
@@ -169,7 +171,9 @@ const logoutUser = asyncHandler(async(req, res) =>{   // res is replaced by _ be
     )
     const options = {
         httpOnly: true,
-        secure: true
+        secure: true,
+        sameSite: 'None',
+        domain: process.env.COOKIE_DOMAIN || undefined
     }
 
     return res
@@ -207,7 +211,9 @@ const refreshAcessToken = asyncHandler(async(req, res) =>{
     
         const options = {
             httpOnly: true,
-            secure: true
+            secure: true,
+            sameSite: 'None',
+            domain: process.env.COOKIE_DOMAIN || undefined
         }
     
         const newRefreshToken = await generateAccessAndRefreshTokens(user._id)
